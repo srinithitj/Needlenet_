@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete Account - NeedleNet</title>
+  <style>
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+      color: #0f172a;
+    }
+    .container {
+      background-color: white;
+      padding: 40px 32px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      width: 380px;
+      text-align: center;
+    }
+    h2 {
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+    button {
+      background-color: #ef4444;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background-color 0.2s ease;
+    }
+    button:hover {
+      background-color: #dc2626;
+    }
+    footer {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .confirmation {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    }
+    .confirmation h1 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+    }
+    .confirmation p {
+      font-size: 1rem;
+      color: #475569;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="formContainer">
+    <h2>Delete Your NeedleNet Account</h2>
+    <p>
+      We're sorry to see you go. Please fill in the details below to request
+      permanent deletion of your account.
+    </p>
+    <form id="deleteForm" onsubmit="return handleDelete(event)">
+      <input type="text" id="name" placeholder="Enter your full name" required />
+      <input type="email" id="email" placeholder="Enter your email" required />
+      <input type="password" id="password" placeholder="Enter your password" required />
+      <textarea id="reason" placeholder="Reason for leaving (Optional)"></textarea>
+      <button type="submit">Request Account Deletion</button>
+    </form>
+    <footer>NeedleNet © 2025</footer>
+  </div>
+
+  <script>
+    function handleDelete(event) {
+      event.preventDefault();
+      const email = document.getElementById("email").value.trim();
+
+      document.body.innerHTML = `
+        <div class="confirmation">
+          <h1>Your account deletion request has been received.</h1>
+          <p>We’ll process your request shortly and notify you at <strong>${email}</strong>.</p>
+        </div>`;
+    }
+  </script>
+</body>
+</html>
